@@ -1,0 +1,16 @@
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+sqlalchemy>=2.0.29
+pydantic>=2.6.4
+python-dotenv==1.0.1
+requests==2.31.0
+apscheduler==3.10.4
+pandas
+numpy
+opencv-python-headless
+mediapipe
+supabase>=2.3.4
+psycopg2-binary>=2.9.9
+python-jose[cryptography]==3.3.0
+email-validator==2.1.1
