@@ -68,7 +68,7 @@ export default function ChatPage() {
     setIsTyping(true);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/v1/ai/chat', {
+      const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -78,20 +78,20 @@ export default function ChatPage() {
       });
 
       if (!res.ok) {
-        const err = await res.json().catch(() => ({ detail: 'AI service error' }));
+        const err = await res.json().catch(() => ({ error: 'AI service error' }));
         setMessages((prev) => [
           ...prev,
-          { role: 'assistant', content: `⚠️ ${err.detail || 'AI service error. Please check your backend.'}` },
+          { role: 'assistant', content: `⚠️ ${err.error || 'AI service error. Please try again.'}` },
         ]);
         return;
       }
 
       const data = await res.json();
       setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
-    } catch {
+    } catch (e: any) {
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: '⚠️ AI backend not available. Make sure the Python server is running on port 8000 for chat functionality.' },
+        { role: 'assistant', content: `⚠️ AI Coach is currently offline. Please try again later. (${e.message || 'Unknown error'})` },
       ]);
     } finally {
       setIsTyping(false);

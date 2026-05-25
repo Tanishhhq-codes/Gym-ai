@@ -71,7 +71,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-bg">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-transparent">
       <div className="bg-bg2 border border-border-strong rounded-2xl p-10 w-full max-w-[440px]">
         {/* Logo */}
         <div className="flex items-center gap-3 mb-8">
@@ -79,8 +79,8 @@ function LoginForm() {
             🏋️
           </div>
           <div>
-            <div className="font-heading text-xl font-extrabold text-text-main">GymAI</div>
-            <div className="text-[11px] text-text-muted uppercase tracking-[0.8px] mt-0.5">Personal Trainer</div>
+            <div className="font-heading text-xl font-extrabold text-text-main">SPOTR</div>
+            <div className="text-[11px] text-text-muted uppercase tracking-[0.8px] mt-0.5">ur new gym buddy</div>
           </div>
         </div>
 

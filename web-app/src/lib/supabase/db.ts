@@ -19,11 +19,42 @@ export async function getProfile(): Promise<Profile | null> {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('profiles')
     .select('*')
     .eq('id', user.id)
-    .single();
+    .maybeSingle();
+
+  if (error) {
+    console.error('getProfile error:', error);
+  }
+
+  if (!data) {
+    // Auto-create profile if it doesn't exist (e.g. signed up before DB trigger was active)
+    const newProfile: Partial<Profile> & { id: string } = {
+      id: user.id,
+      full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'Athlete',
+      age: 26,
+      weight_kg: 75,
+      height_cm: 178,
+      goal: 'muscle_gain',
+      experience_level: 'beginner',
+      days_per_week: 4,
+      is_vegetarian: false,
+    };
+
+    const { data: inserted, error: insError } = await supabase
+      .from('profiles')
+      .insert(newProfile)
+      .select()
+      .single();
+
+    if (insError) {
+      console.error('Failed to auto-create profile:', insError.message, insError.details, insError.hint);
+      return null;
+    }
+    return inserted;
+  }
 
   return data;
 }
@@ -68,9 +99,13 @@ export interface WorkoutSession {
 
 export async function getWorkoutSessions(limit = 50): Promise<WorkoutSession[]> {
   const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
   const { data } = await supabase
     .from('workout_sessions')
     .select('*')
+    .eq('user_id', user.id)
     .order('completed_at', { ascending: false })
     .limit(limit);
 
@@ -214,13 +249,20 @@ export interface DietPlan {
 
 export async function getDietPlan(): Promise<DietPlan | null> {
   const supabase = createClient();
-  const { data } = await supabase
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data, error } = await supabase
     .from('diet_plans')
     .select('*')
+    .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .limit(1)
-    .single();
+    .maybeSingle();
 
+  if (error && error.code !== 'PGRST116') {
+    console.error('getDietPlan error:', error);
+  }
   return data;
 }
 
@@ -249,10 +291,65 @@ export interface GymEquipment {
 
 export async function getGymEquipment(): Promise<GymEquipment[]> {
   const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
   const { data } = await supabase
     .from('gym_equipment')
     .select('*')
+    .eq('user_id', user.id)
     .order('machine');
 
   return data || [];
+}
+
+export async function addGymEquipment(machine: string, exercises: string[]) {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Not authenticated');
+
+  const { data, error } = await supabase
+    .from('gym_equipment')
+    .insert({
+      user_id: user.id,
+      machine,
+      exercises,
+    })
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+}
+
+export async function updateGymEquipment(id: string, machine: string, exercises: string[]) {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Not authenticated');
+
+  const { data, error } = await supabase
+    .from('gym_equipment')
+    .update({ machine, exercises })
+    .eq('id', id)
+    .eq('user_id', user.id)
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteGymEquipment(id: string) {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Not authenticated');
+
+  const { error } = await supabase
+    .from('gym_equipment')
+    .delete()
+    .eq('id', id)
+    .eq('user_id', user.id);
+
+  if (error) throw error;
+  return true;
 }

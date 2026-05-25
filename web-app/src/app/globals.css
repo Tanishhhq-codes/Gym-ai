@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-heading: var(--font-outfit), sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -47,92 +47,134 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Vanilla CSS Colors mapped to Tailwind */
-  --color-bg: #0a0b0d;
-  --color-bg2: #111318;
-  --color-bg3: #181c22;
-  --color-bg4: #1e2330;
-  --color-border-subtle: rgba(255, 255, 255, 0.07);
-  --color-border-strong: rgba(255, 255, 255, 0.13);
-  --color-text-main: #e8eaf0;
-  --color-text-secondary: #8a91a8;
-  --color-text-muted: #5a6070;
-  --color-gym-green: #39e07a;
-  --color-gym-green-bg: rgba(57, 224, 122, 0.09);
-  --color-gym-green-bg2: rgba(57, 224, 122, 0.16);
-  --color-gym-amber: #f5a623;
-  --color-gym-amber-bg: rgba(245, 166, 35, 0.1);
-  --color-gym-red: #f05252;
-  --color-gym-red-bg: rgba(240, 82, 82, 0.09);
-  --color-gym-blue: #4f8fff;
-  --color-gym-blue-bg: rgba(79, 143, 255, 0.09);
+  /* Refined dynamic monochrome theme variables mapping */
+  --color-bg: var(--color-bg-val);
+  --color-bg2: var(--color-bg2-val);
+  --color-bg3: var(--color-bg3-val);
+  --color-bg4: var(--color-bg4-val);
+  --color-border-subtle: var(--color-border-subtle-val);
+  --color-border-strong: var(--color-border-strong-val);
+  --color-text-main: var(--color-text-main-val);
+  --color-text-secondary: var(--color-text-secondary-val);
+  --color-text-muted: var(--color-text-muted-val);
+  --color-gym-green: var(--color-gym-green-val);
+  --color-gym-green-bg: var(--color-gym-green-bg-val);
+  --color-gym-green-bg2: var(--color-gym-green-bg2-val);
+  --color-gym-amber: var(--color-gym-amber-val);
+  --color-gym-amber-bg: var(--color-gym-amber-bg-val);
+  --color-gym-red: var(--color-gym-red-val);
+  --color-gym-red-bg: var(--color-gym-red-bg-val);
+  --color-gym-blue: var(--color-gym-blue-val);
+  --color-gym-blue-bg: var(--color-gym-blue-bg-val);
 
   /* Animations */
-  --animate-spin-slow: spin 0.7s linear infinite;
-  --animate-fade-up: fadeUp 0.2s ease;
-  --animate-bounce-chat: bounce 1.2s infinite;
+  --animate-spin-slow: spin 0.8s linear infinite;
+  --animate-fade-up: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-bounce-chat: bounce 1.4s infinite;
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes bounce {
     0%, 60%, 100% { transform: translateY(0); }
-    30% { transform: translateY(-6px); }
+    30% { transform: translateY(-5px); }
   }
 }
 
 :root {
-  --background: oklch(0.145 0 0); /* Force dark mode by default */
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.17 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.17 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.58 0.23 273); /* Neon Purple-Blue */
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.58 0.23 273 / 20%);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.6 0.2 25);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.58 0.23 273);
-  --radius: 0.75rem;
+  /* LIGHT MODE (Pure Monochrome Paper White) */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: rgba(0, 0, 0, 0.02);
+  --card-foreground: #000000;
+  --popover: rgba(255, 255, 255, 0.95);
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #000000;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: rgba(0, 0, 0, 0.03);
+  --accent-foreground: #000000;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.06);
+  --input: rgba(0, 0, 0, 0.08);
+  --ring: #000000;
+  --radius: 0.875rem;
+
+  --color-bg-val: #ffffff;
+  --color-bg2-val: rgba(0, 0, 0, 0.015);
+  --color-bg3-val: rgba(0, 0, 0, 0.03);
+  --color-bg4-val: rgba(0, 0, 0, 0.045);
+  --color-border-subtle-val: rgba(0, 0, 0, 0.04);
+  --color-border-strong-val: rgba(0, 0, 0, 0.08);
+  --color-text-main-val: #000000;
+  --color-text-secondary-val: #525252;
+  --color-text-muted-val: #888888;
+  
+  --color-gym-green-val: #059669;
+  --color-gym-green-bg-val: rgba(5, 150, 105, 0.04);
+  --color-gym-green-bg2-val: rgba(5, 150, 105, 0.08);
+  --color-gym-amber-val: #d97706;
+  --color-gym-amber-bg-val: rgba(217, 119, 6, 0.04);
+  --color-gym-red-val: #dc2626;
+  --color-gym-red-bg-val: rgba(220, 38, 38, 0.04);
+  --color-gym-blue-val: #2563eb;
+  --color-gym-blue-bg-val: rgba(37, 99, 235, 0.04);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.17 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.17 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.58 0.23 273); /* Neon Purple-Blue */
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.58 0.23 273 / 20%);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.6 0.2 25);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.58 0.23 273);
+  /* DARK MODE (Pure Monochrome Pitch Black) */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: rgba(255, 255, 255, 0.025);
+  --card-foreground: #ffffff;
+  --popover: rgba(10, 10, 10, 0.95);
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #171717;
+  --secondary-foreground: #ffffff;
+  --muted: #171717;
+  --muted-foreground: #a3a3a3;
+  --accent: rgba(255, 255, 255, 0.04);
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.05);
+  --input: rgba(255, 255, 255, 0.07);
+  --ring: #ffffff;
+
+  --color-bg-val: #000000;
+  --color-bg2-val: rgba(255, 255, 255, 0.025);
+  --color-bg3-val: rgba(255, 255, 255, 0.04);
+  --color-bg4-val: rgba(255, 255, 255, 0.065);
+  --color-border-subtle-val: rgba(255, 255, 255, 0.035);
+  --color-border-strong-val: rgba(255, 255, 255, 0.07);
+  --color-text-main-val: #ffffff;
+  --color-text-secondary-val: #a3a3a3;
+  --color-text-muted-val: #737373;
+
+  --color-gym-green-val: #10b981;
+  --color-gym-green-bg-val: rgba(16, 185, 129, 0.06);
+  --color-gym-green-bg2-val: rgba(16, 185, 129, 0.12);
+  --color-gym-amber-val: #f59e0b;
+  --color-gym-amber-bg-val: rgba(245, 158, 11, 0.06);
+  --color-gym-red-val: #ef4444;
+  --color-gym-red-bg-val: rgba(239, 68, 68, 0.06);
+  --color-gym-blue-val: #3b82f6;
+  --color-gym-blue-bg-val: rgba(59, 130, 246, 0.06);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/50 transition-colors duration-200 ease-out;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground transition-colors duration-200 ease-out;
   }
   html {
     @apply font-sans;

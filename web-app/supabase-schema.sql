@@ -63,8 +63,8 @@ create table if not exists public.workout_sessions (
   completed_at timestamptz default now()
 );
 
-create index idx_workout_sessions_user on public.workout_sessions(user_id);
-create index idx_workout_sessions_completed on public.workout_sessions(completed_at desc);
+create index if not exists idx_workout_sessions_user on public.workout_sessions(user_id);
+create index if not exists idx_workout_sessions_completed on public.workout_sessions(completed_at desc);
 
 alter table public.workout_sessions enable row level security;
 
@@ -94,7 +94,7 @@ create table if not exists public.diet_plans (
   created_at timestamptz default now()
 );
 
-create index idx_diet_plans_user on public.diet_plans(user_id);
+create index if not exists idx_diet_plans_user on public.diet_plans(user_id);
 
 alter table public.diet_plans enable row level security;
 
@@ -123,7 +123,7 @@ create table if not exists public.gym_equipment (
   exercises text[] default '{}'
 );
 
-create index idx_gym_equipment_user on public.gym_equipment(user_id);
+create index if not exists idx_gym_equipment_user on public.gym_equipment(user_id);
 
 alter table public.gym_equipment enable row level security;
 
