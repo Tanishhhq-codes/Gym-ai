@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 
+const IS_DEV = process.env.NODE_ENV === 'development';
+
 export default function LoginPage() {
   return (
     <Suspense>
@@ -48,6 +50,20 @@ function LoginForm() {
       return;
     }
 
+    router.push('/dashboard');
+    router.refresh();
+  };
+
+  const handleDevBypass = async () => {
+    setLoading(true);
+    setError('');
+    const supabase = createClient();
+    const { error: authError } = await supabase.auth.signInAnonymously();
+    if (authError) {
+      setError(authError.message);
+      setLoading(false);
+      return;
+    }
     router.push('/dashboard');
     router.refresh();
   };
@@ -169,6 +185,24 @@ function LoginForm() {
             Create one
           </Link>
         </div>
+
+        {/* DEV BYPASS — remove before production */}
+        {IS_DEV && (
+          <div className="mt-6 pt-5 border-t border-dashed border-yellow-500/40">
+            <p className="text-center text-[10px] text-yellow-500/70 uppercase tracking-widest mb-3">⚠ Dev Only — Remove Before Launch</p>
+            <button
+              onClick={handleDevBypass}
+              disabled={loading || googleLoading}
+              className="w-full flex items-center justify-center gap-2 bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/40 rounded-lg py-[10px] text-sm text-yellow-400 font-medium transition-colors disabled:opacity-50"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              {loading ? 'Bypassing...' : 'Bypass Login (Dev)'}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
