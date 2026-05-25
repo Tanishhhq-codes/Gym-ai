@@ -127,24 +127,24 @@ export default function ChatPage() {
     .toUpperCase();
 
   return (
-    <div className="flex flex-col h-[calc(100vh-140px)]">
+    <div className="flex flex-col h-[calc(100vh-200px)] lg:h-[calc(100vh-140px)]">
       <div className="bg-bg2 border border-border-strong rounded-xl flex flex-col flex-1 overflow-hidden">
         {/* Messages area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4 sm:space-y-5">
           {messages.map((msg, idx) => (
             <div
               key={idx}
-              className={`flex gap-3 animate-fade-up w-full ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              className={`flex gap-2 sm:gap-3 animate-fade-up w-full ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {msg.role === 'assistant' && (
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-gym-green to-[#00c853] flex items-center justify-center text-base shrink-0 mt-0.5">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-gym-green to-[#00c853] flex items-center justify-center text-sm sm:text-base shrink-0 mt-0.5">
                   💪
                 </div>
               )}
               
-              <div className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'} max-w-[85%]`}>
+              <div className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'} max-w-[88%] sm:max-w-[85%]`}>
                 <div
-                  className={`px-4 py-3 text-sm leading-relaxed ${
+                  className={`px-3 sm:px-4 py-2.5 sm:py-3 text-sm leading-relaxed ${
                     msg.role === 'user'
                       ? 'bg-gym-green-bg2 border border-gym-green/25 text-text-main rounded-t-xl rounded-bl-xl'
                       : 'bg-bg3 border border-border-strong text-text-main rounded-t-xl rounded-br-xl'
@@ -158,7 +158,7 @@ export default function ChatPage() {
               </div>
 
               {msg.role === 'user' && (
-                <div className="w-9 h-9 rounded-full bg-bg4 border border-border-strong flex items-center justify-center text-xs font-bold text-text-main shrink-0 mt-0.5">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-bg4 border border-border-strong flex items-center justify-center text-xs font-bold text-text-main shrink-0 mt-0.5">
                   {initials}
                 </div>
               )}
@@ -166,8 +166,8 @@ export default function ChatPage() {
           ))}
 
           {isTyping && (
-            <div className="flex gap-3 animate-fade-up justify-start w-full">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-gym-green to-[#00c853] flex items-center justify-center text-base shrink-0 mt-0.5">
+            <div className="flex gap-2 sm:gap-3 animate-fade-up justify-start w-full">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-gym-green to-[#00c853] flex items-center justify-center text-sm sm:text-base shrink-0 mt-0.5">
                 💪
               </div>
               <div className="bg-bg3 border border-border-strong rounded-t-xl rounded-br-xl px-5 py-3.5 flex items-center gap-1.5">
@@ -181,21 +181,21 @@ export default function ChatPage() {
         </div>
 
         {/* Input area */}
-        <div className="border-t border-border-strong p-4 bg-bg2">
-          {/* Quick-reply chips */}
-          <div className="flex flex-wrap gap-2 mb-3">
+        <div className="border-t border-border-strong p-3 sm:p-4 bg-bg2">
+          {/* Quick-reply chips — horizontal scroll on mobile */}
+          <div className="flex gap-2 mb-3 overflow-x-auto pb-1 scrollbar-none">
             {CHIPS.map((chip, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSend(chip)}
-                className="text-xs px-3 py-1.5 rounded-full bg-bg3 border border-border-strong text-text-secondary hover:border-gym-green hover:text-gym-green hover:bg-gym-green-bg transition-colors whitespace-nowrap"
+                className="text-xs px-3 py-1.5 rounded-full bg-bg3 border border-border-strong text-text-secondary hover:border-gym-green hover:text-gym-green hover:bg-gym-green-bg transition-colors whitespace-nowrap shrink-0"
               >
                 {chip}
               </button>
             ))}
           </div>
           
-          <div className="flex gap-3 items-end">
+          <div className="flex gap-2 sm:gap-3 items-end">
             <textarea
               ref={textareaRef}
               value={input}
@@ -205,13 +205,13 @@ export default function ChatPage() {
               }}
               onKeyDown={handleKeyDown}
               placeholder="Ask your AI coach…"
-              className="flex-1 bg-bg3 border border-border-strong rounded-xl text-sm text-text-main placeholder:text-text-muted px-4 py-3 resize-none overflow-y-auto focus:outline-none focus:border-gym-green transition-colors min-h-[46px] max-h-[120px]"
+              className="flex-1 bg-bg3 border border-border-strong rounded-xl text-sm text-text-main placeholder:text-text-muted px-3 sm:px-4 py-3 resize-none overflow-y-auto focus:outline-none focus:border-gym-green transition-colors min-h-[46px] max-h-[120px]"
               rows={1}
             />
             <button
               onClick={() => handleSend(input)}
               disabled={!input.trim() || isTyping}
-              className="bg-gym-green hover:bg-[#2dd469] disabled:opacity-40 disabled:cursor-not-allowed text-black font-heading font-bold text-[13px] px-5 py-3 rounded-xl transition-colors shrink-0 h-[46px]"
+              className="bg-gym-green hover:bg-[#2dd469] disabled:opacity-40 disabled:cursor-not-allowed text-black font-heading font-bold text-[13px] px-4 sm:px-5 py-3 rounded-xl transition-colors shrink-0 h-[46px]"
             >
               Send
             </button>
