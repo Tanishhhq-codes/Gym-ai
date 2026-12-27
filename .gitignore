@@ -27,8 +27,6 @@ venv/
 .venv/
 pip-wheel-metadata/
 *.egg-info/
-build/
-dist/
 .pytest_cache/
 .mypy_cache/
 
@@ -58,4 +56,3 @@ Thumbs.db
 
 # Supabase local
 .supabase/
-.vercel
